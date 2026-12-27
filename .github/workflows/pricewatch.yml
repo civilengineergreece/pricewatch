@@ -34,6 +34,14 @@ jobs:
           restore-keys: |
             state-v1-
 
+      - name: Create config.json
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p pricewatch
+          python -c 'import json, os; open("pricewatch/config.json","w").write(json.dumps({"telegram_token": os.environ["TELEGRAM_TOKEN"], "chat_id": os.environ["TELEGRAM_CHAT_ID"]}))'
+
       - name: Run PriceWatch
         env:
           PRICEWATCH_DATA_DIR: state
