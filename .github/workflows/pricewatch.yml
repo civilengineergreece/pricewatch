@@ -30,9 +30,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: state
-          key: state-${{ github.run_id }}
+          key: state-v1-${{ github.run_id }}
           restore-keys: |
-            state-
+            state-v1-
 
       - name: Run PriceWatch
         env:
@@ -49,7 +49,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: state
-          key: state-${{ github.run_id }}
+          key: state-v1-${{ github.run_id }}
 
       - name: Keep latest report
         if: always()
